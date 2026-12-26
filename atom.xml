@@ -10,7 +10,36 @@
   <rights>All rights reserved 2026, Just. Liu</rights>
   <subtitle>好奇心改變世界</subtitle>
   <title>決義工記</title>
-  <updated>2026-12-26T03:00:19.000Z</updated>
+  <updated>2026-12-26T13:39:56.000Z</updated>
+  <entry>
+    <author>
+      <name>Just. Liu</name>
+    </author>
+    <category term="极客指南" scheme="https://liujueyi.cn/categories/%E6%9E%81%E5%AE%A2%E6%8C%87%E5%8D%97/"/>
+    <category term="谷歌浏览器插件" scheme="https://liujueyi.cn/tags/%E8%B0%B7%E6%AD%8C%E6%B5%8F%E8%A7%88%E5%99%A8%E6%8F%92%E4%BB%B6/"/>
+    <category term="X浏览量" scheme="https://liujueyi.cn/tags/X%E6%B5%8F%E8%A7%88%E9%87%8F/"/>
+    <category term="谷歌浏览器扩展程序" scheme="https://liujueyi.cn/tags/%E8%B0%B7%E6%AD%8C%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95%E7%A8%8B%E5%BA%8F/"/>
+    <category term="浏览器插件" scheme="https://liujueyi.cn/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%8F%92%E4%BB%B6/"/>
+    <category term="X" scheme="https://liujueyi.cn/tags/X/"/>
+    <category term="推特" scheme="https://liujueyi.cn/tags/%E6%8E%A8%E7%89%B9/"/>
+    <category term="Twitter" scheme="https://liujueyi.cn/tags/Twitter/"/>
+    <category term="X View Counts" scheme="https://liujueyi.cn/tags/X-View-Counts/"/>
+    <content>
+      <![CDATA[<p>hello，我是Just，今天刚写了一个小浏览器插件，很简单的一个插件，主要是用来显示X&#x2F;推特上帖子的浏览量的。</p><p>今天我刚发现 X（原 Twitter）的帖子浏览量不显示了，X官方把<strong>推文上的浏览量</strong>给屏蔽隐藏了。</p><p>现在只有点击打开单条推文后，才能在时间旁边看到浏览数。对于我这种经常只刷主页的人来说，就感觉有点难受。</p><p>查了一下，其实数据并没有消失，X 的接口依然在返回 <code>views.count</code>，只是前端不再显示而已。</p><p>于是我写了这个小工具，把浏览量重新加回时间线。</p><span id="more"></span><h3 id="这个工具做了什么？"><a href="#这个工具做了什么？" class="headerlink" title="这个工具做了什么？"></a>这个工具做了什么？</h3><ul><li>在主页、个人主页、搜索结果、回复等位置，重新显示推文浏览量</li><li>样式尽量贴近原生，带简单的图表图标</li><li>纯本地运行，只读取页面已有数据，<strong>不发送额外请求</strong></li><li>不收集任何用户信息</li><li>做了性能优化（防抖 + 页面可见性检测），尽量避免占用过高</li></ul><p>对比截图：<br><img src="https://cdnimg.liujueyi.cn/picgoimg/20261226213154699.png" alt="未显示浏览量" decoding="async"><br><img src="https://cdnimg.liujueyi.cn/picgoimg/20261226213209713.png" alt="显示浏览量" decoding="async" loading="lazy"></p><h3 id="使用环境"><a href="#使用环境" class="headerlink" title="使用环境"></a>使用环境</h3><ul><li>X（原 Twitter）</li><li>Chrome &#x2F; Edge &#x2F; Safari 等浏览器</li></ul><p>目前提供两个版本：</p><ol><li><strong>篡改猴（Tampermonkey）脚本版本</strong>（通过greasyfork平台直接安装，更轻量，跨浏览器方便）</li><li><strong>Chrome 扩展版本</strong>（适合日常使用）</li></ol><h3 id="安装方式"><a href="#安装方式" class="headerlink" title="安装方式"></a>安装方式</h3><h4 id="greasyfork-安装方法"><a href="#greasyfork-安装方法" class="headerlink" title="greasyfork 安装方法"></a>greasyfork 安装方法</h4><ol><li>先安装 <a href="https://www.tampermonkey.net/">篡改猴 Tampermonkey</a></li><li>打开 <a href="https://greasyfork.org/zh-CN/scripts/613066-x-view-counts">greasyfork</a></li><li>点击 <strong>安装此脚本</strong></li><li>打开或刷新 x.com 即可看到浏览量</li></ol><h4 id="本地安装方法（Chrome-Edge-Brave-Arc-等）"><a href="#本地安装方法（Chrome-Edge-Brave-Arc-等）" class="headerlink" title="本地安装方法（Chrome &#x2F; Edge &#x2F; Brave &#x2F; Arc 等）"></a>本地安装方法（Chrome &#x2F; Edge &#x2F; Brave &#x2F; Arc 等）</h4><ol><li>访问 <a href="https://github.com/ljue01/x-view-counts">GitHub</a></li><li>点击页面右上角绿色的 <strong>Code</strong> → <strong>Download ZIP</strong></li><li>解压下载的 ZIP 文件</li><li>打开浏览器，地址栏输入 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>）</li><li>打开右上角的 <strong>开发者模式</strong></li><li>点击 <strong>加载未打包的扩展程序</strong></li><li>选择刚才解压出来的文件夹（包含 <code>manifest.json</code> 的那个文件夹）</li><li>打开或刷新 x.com 即可看到浏览量</li></ol><h3 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h3><p>这只是一个很简单的小工具，主要是自己用着方便。</p><p>X 的前端结构变化比较频繁，如果哪天失效了，我会尽量更新。欢迎在文章底部留言或者 GitHub 提 Issue 建议。</p><p>如果你也有同样需求，希望这个工具能帮到你。</p><hr><p align="center"><img src="https://cdnimg.liujueyi.cn/picgoimg/ewm.png" alt="扫码关注" width="100%" decoding="async" loading="lazy"></p>]]>
+    </content>
+    <id>https://liujueyi.cn/2026/12/26/20261226-2/</id>
+    <link href="https://liujueyi.cn/2026/12/26/20261226-2/"/>
+    <published>2026-12-26T13:10:03.000Z</published>
+    <summary>
+      <![CDATA[<p>hello，我是Just，今天刚写了一个小浏览器插件，很简单的一个插件，主要是用来显示X&#x2F;推特上帖子的浏览量的。</p>
+<p>今天我刚发现 X（原 Twitter）的帖子浏览量不显示了，X官方把<strong>推文上的浏览量</strong>给屏蔽隐藏了。</p>
+<p>现在只有点击打开单条推文后，才能在时间旁边看到浏览数。对于我这种经常只刷主页的人来说，就感觉有点难受。</p>
+<p>查了一下，其实数据并没有消失，X 的接口依然在返回 <code>views.count</code>，只是前端不再显示而已。</p>
+<p>于是我写了这个小工具，把浏览量重新加回时间线。</p>]]>
+    </summary>
+    <title>X View Counts 浏览器插件</title>
+    <updated>2026-12-26T13:39:56.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Just. Liu</name>
@@ -68,13 +97,13 @@
     </author>
     <category term="极客指南" scheme="https://liujueyi.cn/categories/%E6%9E%81%E5%AE%A2%E6%8C%87%E5%8D%97/"/>
     <category term="VPN" scheme="https://liujueyi.cn/tags/VPN/"/>
+    <category term="一元机场" scheme="https://liujueyi.cn/tags/%E4%B8%80%E5%85%83%E6%9C%BA%E5%9C%BA/"/>
     <category term="翻墙" scheme="https://liujueyi.cn/tags/%E7%BF%BB%E5%A2%99/"/>
     <category term="平价机场" scheme="https://liujueyi.cn/tags/%E5%B9%B3%E4%BB%B7%E6%9C%BA%E5%9C%BA/"/>
-    <category term="好用的机场推荐" scheme="https://liujueyi.cn/tags/%E5%A5%BD%E7%94%A8%E7%9A%84%E6%9C%BA%E5%9C%BA%E6%8E%A8%E8%8D%90/"/>
-    <category term="一元机场" scheme="https://liujueyi.cn/tags/%E4%B8%80%E5%85%83%E6%9C%BA%E5%9C%BA/"/>
     <category term="tg机场" scheme="https://liujueyi.cn/tags/tg%E6%9C%BA%E5%9C%BA/"/>
     <category term="头部机场" scheme="https://liujueyi.cn/tags/%E5%A4%B4%E9%83%A8%E6%9C%BA%E5%9C%BA/"/>
     <category term="流媒体源" scheme="https://liujueyi.cn/tags/%E6%B5%81%E5%AA%92%E4%BD%93%E6%BA%90/"/>
+    <category term="好用的机场推荐" scheme="https://liujueyi.cn/tags/%E5%A5%BD%E7%94%A8%E7%9A%84%E6%9C%BA%E5%9C%BA%E6%8E%A8%E8%8D%90/"/>
     <category term="sntp" scheme="https://liujueyi.cn/tags/sntp/"/>
     <category term="DoH" scheme="https://liujueyi.cn/tags/DoH/"/>
     <content>
@@ -96,10 +125,10 @@
     </author>
     <category term="极客指南" scheme="https://liujueyi.cn/categories/%E6%9E%81%E5%AE%A2%E6%8C%87%E5%8D%97/"/>
     <category term="VPN" scheme="https://liujueyi.cn/tags/VPN/"/>
-    <category term="机场" scheme="https://liujueyi.cn/tags/%E6%9C%BA%E5%9C%BA/"/>
     <category term="翻墙" scheme="https://liujueyi.cn/tags/%E7%BF%BB%E5%A2%99/"/>
     <category term="平价机场" scheme="https://liujueyi.cn/tags/%E5%B9%B3%E4%BB%B7%E6%9C%BA%E5%9C%BA/"/>
     <category term="好用的机场推荐" scheme="https://liujueyi.cn/tags/%E5%A5%BD%E7%94%A8%E7%9A%84%E6%9C%BA%E5%9C%BA%E6%8E%A8%E8%8D%90/"/>
+    <category term="机场" scheme="https://liujueyi.cn/tags/%E6%9C%BA%E5%9C%BA/"/>
     <content>
       <![CDATA[<p>🍭</p><p>hello，我是Just，今天给大家推荐一个平价好用的机场。</p><p>现在选到一个稳定、平价且不坑人的机场并不容易。很多机场要么价格虚高，要么用着用着就频繁掉线，甚至直接跑路。</p><p>今天想跟大家推荐一个我 <strong>实际使用了3个月以上</strong> 的平价机场。经过这段时间的日常办公与高强度测速，它的整体稳定性与性价比都让我非常满意，完全可以作为日常的主力机场来使用。</p><span id="more"></span><h2 id="一、-为什么推荐它？（个人真实体验）"><a href="#一、-为什么推荐它？（个人真实体验）" class="headerlink" title="一、 为什么推荐它？（个人真实体验）"></a>一、 为什么推荐它？（个人真实体验）</h2><p>我最初选择这家机场，主要是冲着它的性价比去的。我自己买的是 <strong>2元&#x2F;月（100G流量&#x2F;支持8台设备）</strong> 的基础套餐。</p><p>平时需要查阅技术文档、敲代码、使用 ChatGPT 以及偶尔看视频，这套最低档的套餐体验下来<strong>完全足够</strong>：</p><ol><li><strong>稳定性好</strong>：使用了 3 个月以上，没有出现过大规模长时间断连的情况。</li><li><strong>延迟较低</strong>：网页响应迅速，打开 GitHub、OpenAI 页面没有明显的卡顿感。</li><li><strong>多设备支持</strong>：最低档就支持 8 台设备同时在线，手机、电脑、平板随时切换，毫无压力。</li></ol><h2 id="二、-资费套餐一览"><a href="#二、-资费套餐一览" class="headerlink" title="二、 资费套餐一览"></a>二、 资费套餐一览</h2><p>这家机场的定价路线非常亲民，摒弃了那些复杂的营销套路，按需选择即可：</p><ul><li><p><strong>2 元 &#x2F; 月</strong>：100G 流量 | 支持 <strong>8</strong> 台设备</p><blockquote><p><strong>推荐人选</strong>：日常轻度办公、查资料、敲代码、处理邮件的职场人或学生党，选这个档位最划算。</p></blockquote></li><li><p><strong>4 元 &#x2F; 月</strong>：500G 流量 | 支持 <strong>10</strong> 台设备</p><blockquote><p><strong>推荐人选</strong>：中度用户，平时需要频繁观看 1080P&#x2F;4K 视频，或者多设备共享需求较高的用户。</p></blockquote></li><li><p><strong>6 元 &#x2F; 月</strong>：1000G 流量 | 支持 <strong>20</strong> 台设备</p><blockquote><p><strong>推荐人选</strong>：大流量重度用户，不仅要搞定日常工作，还喜欢全天候挂着刷 4K 视频、跑大流量数据，甚至与朋友合租。</p></blockquote></li></ul><h2 id="三、-节点与解锁能力"><a href="#三、-节点与解锁能力" class="headerlink" title="三、 节点与解锁能力"></a>三、 节点与解锁能力</h2><p>除了价格便宜，它在功能上的表现也很全面：</p><ul><li><strong>主流节点覆盖</strong>：提供香港、日本、美国、英国等多个热门地区的常用节点，方便根据延迟情况随时切换。</li><li><strong>流媒体全解锁</strong>：实测完美解锁 <strong>OpenAI (ChatGPT)<strong>、</strong>Netflix (奈飞)<strong>、</strong>YouTube</strong>、<strong>TikTok</strong> 等主流服务，不会频繁触发风控验证。</li><li><strong>网速表现</strong>：实测加载网页和跑数据都很顺畅，播放 YouTube 4K 视频缓冲迅速。</li></ul><p><em>(下图为本地环境下的实际测速图，供大家作为选择参考：)</em></p><p><img src="https://cdnimg.liujueyi.cn/picgoimg/photo_2026-09-18_09-28-23.jpg" alt="节点测速图" decoding="async"></p><p>如果你目前也在寻找一款平价、稳定、能够满足日常跨国办公以及主流娱乐需求的机场，这款绝对可以作为一个极佳的备选方案：</p><ul><li><strong>优势</strong>：价格极低（低至 2 元&#x2F;月）、支持多设备、节点解锁全面、实测稳定。</li><li><strong>建议</strong>：建议大家先尝试按月订阅，觉得体验合适再继续续费，理性消费。</li></ul><p>👉 <strong>访问地址</strong>：<a href="https://良心云.com/#/register?code=b69ZcqCW">点击此处前往注册访问</a></p><hr><h2 id="💬-交流与反馈"><a href="#💬-交流与反馈" class="headerlink" title="💬 交流与反馈"></a>💬 交流与反馈</h2><p>如果你在配置客户端时遇到了问题，或者想了解更多平价优质的实用工具、机场推荐，欢迎加入我的社群交流：</p><ul><li>📢 <strong>Telegram 频道</strong>：<a href="https://t.me/jichangline">点击订阅 Telegram 频道</a>（第一时间获取最新节点动态与优惠资讯）</li><li>💬 <strong>Telegram 交流群</strong>：<a href="https://t.me/all_speak">点击加入 Telegram 交流群</a>（大家一起交流经验，在线解答疑问）</li></ul><hr><p align="center"><img src="https://cdnimg.liujueyi.cn/picgoimg/ewm.png" alt="扫码关注" width="100%" decoding="async" loading="lazy"></p>]]>
     </content>
